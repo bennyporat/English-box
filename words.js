@@ -385,6 +385,24 @@ const BANK4 = GR1_WORDS.map(en => BANK2.find(w => w.en === en)).filter(Boolean);
 // הכתבה 1: מילות Get Ready 1 (אותן מילים ותרגומים כמו ברמה "⭐ Get Ready 1")
 const BANK5 = BANK4.slice();
 
+// ===== יעלי — רמה 3: New Words (בוחן) — תרגומים לפי הספר =====
+const BANK6 = [
+  { cat: 'אוצר מילים', en: 'all sorts of',          he: 'כל מיני' },
+  { cat: 'אוצר מילים', en: 'alone',                 he: 'לבד' },
+  { cat: 'אוצר מילים', en: 'except for',            he: 'חוץ מ-' },
+  { cat: 'אוצר מילים', en: 'grow up',               he: 'לגדול, להתבגר' },
+  { cat: 'אוצר מילים', en: 'job',                   he: 'עבודה, תפקיד' },
+  { cat: 'אוצר מילים', en: 'join',                  he: 'להצטרף' },
+  { cat: 'אוצר מילים', en: 'most',                  he: 'רוב' },
+  { cat: 'אוצר מילים', en: 'online',                he: 'באינטרנט' },
+  { cat: 'אוצר מילים', en: 'pick (something) up/pick up/pick something up', he: 'להרים (משהו)' },
+  { cat: 'אוצר מילים', en: 'reading',               he: 'קריאה' },
+  { cat: 'אוצר מילים', en: 'remind',                he: 'להזכיר' },
+  { cat: 'אוצר מילים', en: 'soap',                  he: 'סבון' },
+  { cat: 'אוצר מילים', en: 'walk',                  he: 'טיול רגלי, הליכה' },
+  { cat: 'אוצר מילים', en: 'while',                 he: 'בזמן, כאשר' },
+];
+
 // כל הבנקים. ה-id קבוע — לא לשנות (הבחירה והנתונים נשמרים לפי ה-id)
 window.BANKS = [
   { id: 'bank1', name: 'מבחן 1', words: BANK1 },
@@ -393,6 +411,7 @@ window.BANKS = [
   { id: 'bank3', name: 'חוברת — Getting Ready', words: BANK3 },
   { id: 'bank4', name: '⭐ Get Ready 1', words: BANK4 },
   { id: 'bank5', name: '✍️ הכתבה', words: BANK5, spelling: true },
+  { id: 'bank6', name: 'New Words — בוחן', words: BANK6 },
 ];
 
 // ===== קבוצות — לכל ילד הרמות שלו =====
@@ -402,7 +421,7 @@ window.BANKS = [
 // הרמה האחרונה בקבוצה נפתחת כברירת מחדל (למי שעוד לא בחר רמה בעצמו).
 window.GROUPS = [
   // כפיר בכיתה גבוהה יותר — המילים של יעלי הן הרמות הנמוכות שלו (לחזרה)
-  { id: 'kfir',  name: 'כפיר', banks: ['bank0', 'bank3', 'bank1', 'bank2', 'bank4', 'bank5'] },
-  { id: 'yaeli', name: 'יעלי', banks: ['bank0', 'bank3'] },
+  { id: 'kfir',  name: 'כפיר', banks: ['bank0', 'bank3', 'bank6', 'bank1', 'bank2', 'bank4', 'bank5'] },
+  { id: 'yaeli', name: 'יעלי', banks: ['bank0', 'bank3', 'bank6'] },
 ];
 window.WORDS = BANK1;            // תאימות לגרסאות ישנות (הרשימה המקורית)
