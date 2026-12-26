@@ -411,7 +411,7 @@ const BANK7 = [
   { en: 'hat', he: 'כובע', pic: '👒' },
   { en: 'mat', he: 'שטיחון', pic: '🧘' },
   { en: 'man', he: 'איש', pic: '👨' },
-  { en: 'fat', he: 'שמן', pic: '🐷' },
+  { en: 'fat', he: 'שמן', pic: '🐳' },
   { en: 'bat', he: 'עטלף', pic: '🦇' },
   { en: 'can', he: 'פחית', pic: '🥤' },
   { en: 'ant', he: 'נמלה', pic: '🐜' },
@@ -435,6 +435,64 @@ const BANK7 = [
   { en: 'hut', he: 'בקתה', pic: '🛖' },
 ];
 
+// Easy Read — חלק 2 (עמודים 22-50)
+const BANK8 = [
+  { en: 'bun', he: 'לחמנייה', pic: '🥯' },
+  { en: 'gun', he: 'אקדח', pic: '🔫' },
+  { en: 'sun', he: 'שמש', pic: '☀️' },
+  { en: 'pan', he: 'מחבת', pic: '🍳' },
+  { en: 'pen', he: 'עט', pic: '🖊️' },
+  { en: 'tap', he: 'ברז', pic: '🚰' },
+  { en: 'pig', he: 'חזיר', pic: '🐷' },
+  { en: 'peg', he: 'אטב', pic: '📎' },
+  { en: 'cop', he: 'שוטר', pic: '👮' },
+  { en: 'cup', he: 'כוס', pic: '🍵' },
+  { en: 'dog', he: 'כלב', pic: '🐶' },
+  { en: 'bag', he: 'תיק', pic: '👜' },
+  { en: 'egg', he: 'ביצה', pic: '🥚' },
+  { en: 'big', he: 'גדול', pic: '🐘' },
+  { en: 'bus', he: 'אוטובוס', pic: '🚌' },
+  { en: 'mug', he: 'ספל', pic: '☕' },
+  { en: 'run', he: 'לרוץ', pic: '🏃' },
+  { en: 'frog', he: 'צפרדע', pic: '🐸' },
+  { en: 'red', he: 'אדום', pic: '🔴' },
+  { en: 'rat', he: 'עכברוש', pic: '🐀' },
+  { en: 'sad', he: 'עצוב', pic: '😢' },
+  { en: 'sit', he: 'לשבת', pic: '🪑' },
+  { en: 'sing', he: 'לשיר', pic: '🎤' },
+  { en: 'hug', he: 'חיבוק', pic: '🤗' },
+  { en: 'car', he: 'מכונית', pic: '🚗' },
+  { en: 'star', he: 'כוכב', pic: '⭐' },
+  { en: 'arm', he: 'זרוע', pic: '💪' },
+  { en: 'jam', he: 'ריבה', pic: '🍓' },
+  { en: 'jar', he: 'צנצנת', pic: '🫙' },
+  { en: 'jug', he: 'כד', pic: '🫗' },
+  { en: 'pink', he: 'ורוד', pic: '🩷' },
+  { en: 'king', he: 'מלך', pic: '🤴' },
+  { en: 'desk', he: 'שולחן כתיבה', pic: '🖥️' },
+  { en: 'drink', he: 'לשתות', pic: '🧃' },
+  { en: 'lips', he: 'שפתיים', pic: '👄' },
+  { en: 'leg', he: 'רגל', pic: '🦵' },
+  { en: 'hill', he: 'גבעה', pic: '⛰️' },
+  { en: 'left', he: 'שמאל', pic: '⬅️' },
+  { en: 'bell', he: 'פעמון', pic: '🔔' },
+  { en: 'log', he: 'בול עץ', pic: '🪵' },
+  { en: 'sick', he: 'חולה', pic: '🤒' },
+  { en: 'sock', he: 'גרב', pic: '🧦' },
+  { en: 'duck', he: 'ברווז', pic: '🦆' },
+  { en: 'clock', he: 'שעון', pic: '🕐' },
+  { en: 'block', he: 'קובייה', pic: '🎲' },
+  { en: 'black', he: 'שחור', pic: '⬛' },
+  { en: 'truck', he: 'משאית', pic: '🚚' },
+  { en: 'kick', he: 'לבעוט', pic: '🦶' },
+  { en: 'bricks', he: 'לבנים', pic: '🧱' },
+  { en: 'boat', he: 'סירה', pic: '⛵' },
+  { en: 'goat', he: 'עז', pic: '🐐' },
+  { en: 'soap', he: 'סבון', pic: '🧼' },
+  { en: 'toast', he: 'טוסט', pic: '🍞' },
+  { en: 'coat', he: 'מעיל', pic: '🧥' },
+];
+
 // כל הבנקים. ה-id קבוע — לא לשנות (הבחירה והנתונים נשמרים לפי ה-id)
 window.BANKS = [
   { id: 'bank1', name: 'מבחן 1', words: BANK1 },
@@ -444,7 +502,8 @@ window.BANKS = [
   { id: 'bank4', name: '⭐ Get Ready 1', words: BANK4 },
   { id: 'bank5', name: '✍️ הכתבה', words: BANK5, spelling: true },
   { id: 'bank6', name: 'New Words — בוחן', words: BANK6 },
-  { id: 'bank7', name: 'Easy Read', words: BANK7 },
+  { id: 'bank7', name: 'Easy Read 1', words: BANK7 },
+  { id: 'bank8', name: 'Easy Read 2', words: BANK8 },
 ];
 
 // ===== קבוצות — לכל ילד הרמות שלו =====
@@ -456,6 +515,6 @@ window.GROUPS = [
   // כפיר בכיתה גבוהה יותר — המילים של יעלי הן הרמות הנמוכות שלו (לחזרה)
   { id: 'kfir',  name: 'כפיר', banks: ['bank0', 'bank3', 'bank6', 'bank1', 'bank2', 'bank4', 'bank5'] },
   { id: 'yaeli', name: 'יעלי', banks: ['bank0', 'bank3', 'bank6'] },
-  { id: 'uriel', name: 'אוריאל', banks: ['bank7'], kids: true, icon: '🧒' },
+  { id: 'uriel', name: 'אוריאל', banks: ['bank7', 'bank8'], kids: true, icon: '🧒' },
 ];
 window.WORDS = BANK1;            // תאימות לגרסאות ישנות (הרשימה המקורית)
