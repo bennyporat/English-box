@@ -466,7 +466,7 @@ const BANK8 = [
   { en: 'arm', he: 'זרוע', pic: '💪' },
   { en: 'jam', he: 'ריבה', pic: '🍓' },
   { en: 'jar', he: 'צנצנת', pic: '🫙' },
-  { en: 'jug', he: 'כד', pic: '🫗' },
+  { en: 'jug', he: 'כד', pic: '<svg viewBox="0 0 90 66" width="1.5em" height="1.1em" style="vertical-align:middle"><path d="M30 6 L58 6 L60 12 Q66 30 64 58 Q64 62 60 62 L30 62 Q26 62 26 58 Q24 30 30 12 Z" fill="#cfe8ff" stroke="#333" stroke-width="2.5"/><path d="M27 26 Q27 44 26 58 Q26 62 30 62 L60 62 Q64 62 64 58 Q63 44 63 26 Z" fill="#7fb8f0"/><path d="M30 6 L20 2 L24 12" fill="none" stroke="#333" stroke-width="2.5" stroke-linejoin="round"/><path d="M62 16 Q80 18 78 34 Q76 48 63 48" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/></svg>' },
   { en: 'pink', he: 'ורוד', pic: '🩷' },
   { en: 'king', he: 'מלך', pic: '🤴' },
   { en: 'desk', he: 'שולחן כתיבה', pic: '🖥️' },
