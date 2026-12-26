@@ -405,7 +405,34 @@ const BANK6 = [
 
 // ===== אוריאל (כיתה ב') — מצב ילדים: שומעים מילה ובוחרים תמונה =====
 // לכל מילה: en, he, ו-pic (אימוג'י שמראה את המילה)
+// Easy Read (Debbie Banglit) — מילים עם תמונה מהחוברת
 const BANK7 = [
+  { en: 'cat', he: 'חתול', pic: '🐱' },
+  { en: 'hat', he: 'כובע', pic: '👒' },
+  { en: 'mat', he: 'שטיחון', pic: '🧘' },
+  { en: 'man', he: 'איש', pic: '👨' },
+  { en: 'fat', he: 'שמן', pic: '🐷' },
+  { en: 'bat', he: 'עטלף', pic: '🦇' },
+  { en: 'can', he: 'פחית', pic: '🥤' },
+  { en: 'ant', he: 'נמלה', pic: '🐜' },
+  { en: 'fan', he: 'מאוורר', pic: '🌬️' },
+  { en: 'bad', he: 'רע', pic: '😈' },
+  { en: 'dad', he: 'אבא', pic: '👨‍👦' },
+  { en: 'ten', he: 'עשר', pic: '🔟' },
+  { en: 'hen', he: 'תרנגולת', pic: '🐔' },
+  { en: 'men', he: 'אנשים (גברים)', pic: '👬' },
+  { en: 'net', he: 'רשת', pic: '🥅' },
+  { en: 'bed', he: 'מיטה', pic: '🛏️' },
+  { en: 'tin', he: 'קופסת שימורים', pic: '🥫' },
+  { en: 'bin', he: 'פח', pic: '🗑️' },
+  { en: 'fin', he: 'סנפיר', pic: '🦈' },
+  { en: 'cot', he: 'מיטת תינוק', pic: '🚼' },
+  { en: 'dot', he: 'נקודה', pic: '⚫' },
+  { en: 'hot', he: 'חם', pic: '🥵' },
+  { en: 'tot', he: 'פעוט', pic: '👶' },
+  { en: 'cut', he: 'לגזור', pic: '✂️' },
+  { en: 'nut', he: 'אגוז', pic: '🌰' },
+  { en: 'hut', he: 'בקתה', pic: '🛖' },
 ];
 
 // כל הבנקים. ה-id קבוע — לא לשנות (הבחירה והנתונים נשמרים לפי ה-id)
@@ -417,7 +444,7 @@ window.BANKS = [
   { id: 'bank4', name: '⭐ Get Ready 1', words: BANK4 },
   { id: 'bank5', name: '✍️ הכתבה', words: BANK5, spelling: true },
   { id: 'bank6', name: 'New Words — בוחן', words: BANK6 },
-  { id: 'bank7', name: 'המילים של אוריאל', words: BANK7 },
+  { id: 'bank7', name: 'Easy Read', words: BANK7 },
 ];
 
 // ===== קבוצות — לכל ילד הרמות שלו =====
