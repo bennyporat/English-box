@@ -450,7 +450,7 @@ const BANK8 = [
   { en: 'dog', he: 'כלב', pic: '🐶' },
   { en: 'bag', he: 'תיק', pic: '👜' },
   { en: 'egg', he: 'ביצה', pic: '🥚' },
-  { en: 'big', he: 'גדול', pic: '🐘' },
+  { en: 'big', he: 'גדול' },
   { en: 'bus', he: 'אוטובוס', pic: '🚌' },
   { en: 'mug', he: 'ספל', pic: '☕' },
   { en: 'run', he: 'לרוץ', pic: '🏃' },
