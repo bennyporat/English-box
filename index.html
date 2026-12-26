@@ -218,7 +218,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div id="app"></div>
 <div id="toast"></div>
 <canvas id="confetti"></canvas>
-<script src="words.js?v=2026-12-26g"></script>
+<script src="words.js?v=2026-12-26i"></script>
 <script>
 'use strict';
 /* ================= הגדרות ================= */
@@ -929,6 +929,7 @@ function pick(i){
     else if(j === i) b.classList.add('wrong');
     else b.classList.add('dim');
   });
+  if(q.type === 'listenPic') speakHe(sess.opts[i]); // מקריאים בעברית את מה שבחר
   grade(q.w, ok, 'choice');
   afterAnswer(ok, q);
 }
@@ -1071,8 +1072,9 @@ function afterAnswer(ok, q, isFlash=false, note=null){
     : `<span class="en"><b>${esc(display(w.en))}</b></span> = ${esc(w.he)} ${sayHe(w.he)}`;
   const text = note ? `${note}<br>${pair}` : (ok ? (['listen','type','say','listenSay','listenPic'].includes(q.type) ? pair : '') : `התשובה הנכונה: ${pair}`);
   showSheet(ok, `${ok ? '✅' : '💡'} ${title}`, text, !ok || isFlash ? 'המשך' : null);
-  if(!ok || q.type === 'listenPic') speak(w.en, 300);
-  if(ok && !isFlash){ sess.auto = setTimeout(next, ['type','listen','say','listenSay'].includes(q.type) ? 1600 : q.type === 'listenPic' ? 1800 : 1000); }
+  if(q.type === 'listenPic') speak(w.en, 1600); // אחרי ההקראה בעברית — שוב המילה באנגלית
+  else if(!ok) speak(w.en, 300);
+  if(ok && !isFlash){ sess.auto = setTimeout(next, ['type','listen','say','listenSay'].includes(q.type) ? 1600 : q.type === 'listenPic' ? 3000 : 1000); }
   if(isFlash && ok) sess.auto = setTimeout(next, 700);
 }
 function showSheet(ok, title, text, btn){
@@ -1539,7 +1541,7 @@ function drawQR(){
 /* ================= התחלה ================= */
 /* ================= עדכון אוטומטי ================= */
 // כשיש גרסה חדשה באתר — טוענים אותה (הנתונים בטלפון לא נפגעים, הם שמורים בנפרד)
-const APP_VERSION = '2026-12-26g';
+const APP_VERSION = '2026-12-26i';
 function checkUpdate(){
   if(!/^https?:/.test(location.protocol)) return;
   fetch('version.json?t=' + Date.now(), {cache:'no-store'})
