@@ -90,6 +90,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 .picopt .pic{font-size:64px;line-height:1.1}
 .picword{font-size:30px;font-weight:800;color:var(--ink);line-height:1.3;display:inline-block;padding:14px 0}
 .picbig .picword{font-size:48px}
+.picopt .capen{font-size:22px;font-weight:800;color:var(--primary)}
 .picopt .cap{font-size:17px;color:var(--muted)}
 .pic.picbig{font-size:96px;line-height:1.1;margin-bottom:6px}
 .pic.small{font-size:28px;vertical-align:middle}
@@ -217,7 +218,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div id="app"></div>
 <div id="toast"></div>
 <canvas id="confetti"></canvas>
-<script src="words.js?v=2026-12-26d"></script>
+<script src="words.js?v=2026-12-26e"></script>
 <script>
 'use strict';
 /* ================= הגדרות ================= */
@@ -433,16 +434,29 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 // השמעה: כל השמעה חדשה מבטלת השמעה קודמת שעוד מחכה, כדי שלא תישמע מילה של שאלה קודמת
 let speakT;
 function stopSpeak(){ clearTimeout(speakT); try{ speechSynthesis.cancel(); }catch(e){} }
+// גיבוי לאנגלית: הקראה מקוונת כשאין קול אנגלי בטלפון או שההקראה לא יצאה
+let enAudio;
+function playEnAudio(t){
+  try{
+    if(enAudio) enAudio.pause();
+    enAudio = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(t));
+    enAudio.play().catch(() => {});
+  }catch(e){}
+}
 function speak(text, delay = 0){
-  if(!('speechSynthesis' in window)) return;
+  const t = display(text);
+  if(!('speechSynthesis' in window)){ if(delay <= 0) playEnAudio(t); return; }
   stopSpeak();
   const go = () => {
     try{
       if(!voice) pickVoice();
-      const u = new SpeechSynthesisUtterance(display(text));
+      if(!voice && speechSynthesis.getVoices().length) return playEnAudio(t); // אין קול אנגלי
+      try{ speechSynthesis.resume(); }catch(e){} // באג בספארי: ההקראה נתקעת במצב "מושהה"
+      const u = new SpeechSynthesisUtterance(t);
       u.lang = voice ? voice.lang.replace('_','-') : 'en-US'; u.rate = 0.85; if(voice) u.voice = voice;
+      u.onerror = e => { if(e && e.error !== 'interrupted' && e.error !== 'canceled') playEnAudio(t); };
       speechSynthesis.speak(u);
-    }catch(e){}
+    }catch(e){ playEnAudio(t); }
   };
   if(delay > 0) speakT = setTimeout(go, delay); else go(); // לחיצה על 🔊 — מיד (אייפון דורש שזה יקרה בתוך הלחיצה)
 }
@@ -823,12 +837,12 @@ function renderQ(){
     const wordOf = he => lw.find(x => x.he === he) || w;
     body = `<div class="card prompt"><div class="lbl">🎧 הקשב — איזו תמונה?</div>
         <button class="say huge" onclick="speak(sess.queue[sess.i].w.en)">🔊</button></div>
-      <div class="picgrid">${sess.opts.map((o,i) => `<button class="opt picopt" onclick="pick(${i})"><span class="pic">${picOf(wordOf(o))}</span>${wordOf(o).pic ? `<span class="cap">${esc(o)}</span>` : ''}</button>`).join('')}</div>`;
+      <div class="picgrid">${sess.opts.map((o,i) => `<button class="opt picopt" onclick="pick(${i})"><span class="pic">${picOf(wordOf(o))}</span>${wordOf(o).pic ? `<span class="cap">${esc(o)}</span>` : ''}<span class="capen en">${esc(display(wordOf(o).en))}</span></button>`).join('')}</div>`;
     speak(w.en, 250);
   }
   else if(q.type === 'flash'){
     body = `<div class="flash" id="fc" onclick="flip()"><div class="in">
-        <div class="card face prompt">${kidsMode() ? `<div class="pic picbig">${picOf(w)}</div><button class="say sayflash" onclick="event.stopPropagation();speak(sess.queue[sess.i].w.en)">🔊</button><div class="lbl" style="margin-top:8px">תגיד באנגלית!</div>` : `<div class="lbl">אתה יודע מה זה?</div><div class="word en">${esc(display(w.en))}</div>`}
+        <div class="card face prompt">${kidsMode() ? `<div class="pic picbig">${picOf(w)}</div><div class="word en" style="font-size:34px">${esc(display(w.en))}</div><button class="say sayflash" onclick="event.stopPropagation();speak(sess.queue[sess.i].w.en)">🔊</button><div class="lbl" style="margin-top:8px">תגיד באנגלית!</div>` : `<div class="lbl">אתה יודע מה זה?</div><div class="word en">${esc(display(w.en))}</div>`}
           <div class="tap">👆 לחץ כדי להפוך</div></div>
         <div class="card face back prompt"><div class="word en" style="font-size:26px;color:var(--muted)">${esc(display(w.en))}</div>
           <div class="word he" style="color:var(--primary)">${esc(w.he)} ${sayHe(w.he)}</div></div>
@@ -1525,7 +1539,7 @@ function drawQR(){
 /* ================= התחלה ================= */
 /* ================= עדכון אוטומטי ================= */
 // כשיש גרסה חדשה באתר — טוענים אותה (הנתונים בטלפון לא נפגעים, הם שמורים בנפרד)
-const APP_VERSION = '2026-12-26d';
+const APP_VERSION = '2026-12-26e';
 function checkUpdate(){
   if(!/^https?:/.test(location.protocol)) return;
   fetch('version.json?t=' + Date.now(), {cache:'no-store'})
