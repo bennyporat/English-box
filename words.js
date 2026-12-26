@@ -403,6 +403,11 @@ const BANK6 = [
   { cat: 'אוצר מילים', en: 'while',                 he: 'בזמן, כאשר' },
 ];
 
+// ===== אוריאל (כיתה ב') — מצב ילדים: שומעים מילה ובוחרים תמונה =====
+// לכל מילה: en, he, ו-pic (אימוג'י שמראה את המילה)
+const BANK7 = [
+];
+
 // כל הבנקים. ה-id קבוע — לא לשנות (הבחירה והנתונים נשמרים לפי ה-id)
 window.BANKS = [
   { id: 'bank1', name: 'מבחן 1', words: BANK1 },
@@ -412,6 +417,7 @@ window.BANKS = [
   { id: 'bank4', name: '⭐ Get Ready 1', words: BANK4 },
   { id: 'bank5', name: '✍️ הכתבה', words: BANK5, spelling: true },
   { id: 'bank6', name: 'New Words — בוחן', words: BANK6 },
+  { id: 'bank7', name: 'המילים של אוריאל', words: BANK7 },
 ];
 
 // ===== קבוצות — לכל ילד הרמות שלו =====
@@ -423,5 +429,6 @@ window.GROUPS = [
   // כפיר בכיתה גבוהה יותר — המילים של יעלי הן הרמות הנמוכות שלו (לחזרה)
   { id: 'kfir',  name: 'כפיר', banks: ['bank0', 'bank3', 'bank6', 'bank1', 'bank2', 'bank4', 'bank5'] },
   { id: 'yaeli', name: 'יעלי', banks: ['bank0', 'bank3', 'bank6'] },
+  { id: 'uriel', name: 'אוריאל', banks: ['bank7'], kids: true, icon: '🧒' },
 ];
 window.WORDS = BANK1;            // תאימות לגרסאות ישנות (הרשימה המקורית)

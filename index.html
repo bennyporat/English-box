@@ -85,6 +85,13 @@ button{font-family:inherit;cursor:pointer;border:none}
 .say{background:#eeedf7;border-radius:50%;width:48px;height:48px;font-size:22px;margin-top:12px}
 .say.huge{width:110px;height:110px;font-size:52px;background:linear-gradient(135deg,#a78bfa,#6366f1);color:#fff;box-shadow:0 10px 24px rgba(99,102,241,.4)}
 .opts{display:grid;gap:10px}
+.picgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.picopt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px}
+.picopt .pic{font-size:64px;line-height:1.1}
+.picopt .cap{font-size:17px;color:var(--muted)}
+.pic.picbig{font-size:96px;line-height:1.1;margin-bottom:6px}
+.pic.small{font-size:28px;vertical-align:middle}
+.sayflash{margin-top:4px}
 .optrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:stretch}
 .sayhe{background:#eeedf7;border-radius:14px;min-width:46px;font-size:20px;padding:0 10px;vertical-align:middle}
 .word .sayhe{font-size:18px;height:40px;min-width:40px;border-radius:50%;padding:0;margin-inline-start:6px}
@@ -208,7 +215,7 @@ button{font-family:inherit;cursor:pointer;border:none}
 <div id="app"></div>
 <div id="toast"></div>
 <canvas id="confetti"></canvas>
-<script src="words.js?v=2026-12-20b"></script>
+<script src="words.js?v=2026-12-26a"></script>
 <script>
 'use strict';
 /* ================= הגדרות ================= */
@@ -600,7 +607,12 @@ function pickMain(n, maxNew){
 // רמת הכתבה: בנק עם spelling:true — מילים ממנו כוללות גם הקלדה באנגלית
 const spellLevel = () => !!curBank().spelling;
 const spellWord = w => spellLevel() && !isReview(w);
+// מצב ילדים (קבוצה עם kids:true): שומעים מילה באנגלית ובוחרים תמונה, בלי קריאה באנגלית
+const kidsMode = () => !!(curGroup() || {}).kids;
+const picOf = w => (w && w.pic) || '❓';
+const groupIcon = (g, i) => g.icon || (i % 2 ? '👧' : '👦');
 function smartType(w){
+  if(kidsMode()){ const p = peek(w); return (!p || !p.seen) ? 'intro' : 'listenPic'; }
   const p = peek(w);
   if(!p || !p.seen) return 'intro';
   const l = p.lvl;
@@ -622,7 +634,7 @@ function home(){
   if(checkUpdate.pending){ const go = checkUpdate.pending; checkUpdate.pending = null; return go(); }
   if(needGroupPick()){ // טלפון חדש — קודם בוחרים מי לומד
     app().innerHTML = `<div class="hello"><h1>היי! 👋</h1><p>מי לומד כאן?</p></div>
-      <div class="grid">${groups().map((g,i) => `<button class="game" onclick="setGroup(groups()[${i}].id)"><span class="ic">${i % 2 ? '👧' : '👦'}</span><b>${esc(g.name)}</b><small>${g.banks.length} ${g.banks.length === 1 ? 'רמה' : 'רמות'}</small></button>`).join('')}</div>`;
+      <div class="grid">${groups().map((g,i) => `<button class="game" onclick="setGroup(groups()[${i}].id)"><span class="ic">${groupIcon(g, i)}</span><b>${esc(g.name)}</b><small>${g.banks.length} ${g.banks.length === 1 ? 'רמה' : 'רמות'}</small></button>`).join('')}</div>`;
     return;
   }
   const st = stats(), ws = words();
@@ -643,7 +655,7 @@ function home(){
     <h1>היי${S.name ? ' ' + esc(S.name) : ''}! 👋</h1>
     <p>${['בוא נלמד כמה מילים','כל יום קצת — ומגיעים רחוק','מוכן לאתגר?'][new Date().getDate()%3]}</p>
   </div>
-  ${groups() && groups().length > 1 ? `<div class="filters">${groups().map((g,i) => `<button class="${g.id === curGroup().id ? 'on' : ''}" onclick="if(groups()[${i}].id !== curGroup().id && confirm('לעבור לקבוצה של ' + groups()[${i}].name + '?')) setGroup(groups()[${i}].id)">${i % 2 ? '👧' : '👦'} ${esc(g.name)}</button>`).join('')}</div>` : ''}
+  ${groups() && groups().length > 1 ? `<div class="filters">${groups().map((g,i) => `<button class="${g.id === curGroup().id ? 'on' : ''}" onclick="if(groups()[${i}].id !== curGroup().id && confirm('לעבור לקבוצה של ' + groups()[${i}].name + '?')) setGroup(groups()[${i}].id)">${groupIcon(g, i)} ${esc(g.name)}</button>`).join('')}</div>` : ''}
   <div class="banks">
     <div class="blabel">📚 רמה (בנק מילים)${curGroup() ? ' — ' + esc(curGroup().name) : ''}</div>
     ${curBank().spelling ? `<div style="color:#fff;opacity:.85;font-size:12px;margin:-4px 0 8px">✍️ הכתבה — רק המילים של הרמה הזו</div>` : lowerBanks().length ? `<label class="revsw"><input type="checkbox" ${reviewWanted() ? 'checked' : ''} onchange="S.settings.review=this.checked;save();home()">
@@ -691,9 +703,12 @@ function home(){
     <div class="chip"><b>🔥 ${streak}</b><small>ימים ברצף</small></div>
     <div class="chip"><b>🏅 ${bestTest() || '-'}</b><small>שיא במבחן</small></div>
   </div>
-  ${allWords().length < 4 ? `<div class="card">${curBank().spelling && !allWords().length ? '✍️ רמת ההכתבה עוד ריקה — המילים יתווספו בקרוב.' : 'צריך לפחות 4 מילים כדי לשחק. הוסיפו מילים ב⚙️ הגדרות.'}</div>` : `
+  ${allWords().length < 4 ? `<div class="card">${!allWords().length ? (curBank().spelling ? '✍️ רמת ההכתבה עוד ריקה — המילים יתווספו בקרוב.' : '🌱 עוד אין כאן מילים — הן יתווספו בקרוב.') : 'צריך לפחות 4 מילים כדי לשחק. הוסיפו מילים ב⚙️ הגדרות.'}</div>` : `
   <button class="big" onclick="startSmart()">🚀 תרגול חכם<small>מתמקד במילים שעוד לא יודע</small></button>
-  <div class="grid">
+  ${kidsMode() ? `<div class="grid">
+    <button class="game" style="grid-column:span 2" onclick="startMode('listenPic')"><span class="ic">🎧</span><b>שמע ובחר תמונה</b><small>שומעים מילה באנגלית ובוחרים את התמונה הנכונה</small></button>
+    <button class="game" style="grid-column:span 2" onclick="startMode('flash')"><span class="ic">🃏</span><b>כרטיסיות</b><small>רואים תמונה, שומעים ואומרים את המילה</small></button>
+  </div>` : `<div class="grid">
     <button class="game" onclick="startMode('flash')"><span class="ic">🃏</span><b>כרטיסיות</b><small>כל ${ws.length} המילים</small></button>
     <button class="game" onclick="startMode('en2he')"><span class="ic">🎯</span><b>מה הפירוש?</b><small>אנגלית ← עברית</small></button>
     <button class="game" onclick="startMode('he2en')"><span class="ic">🔄</span><b>איך אומרים?</b><small>עברית ← אנגלית</small></button>
@@ -702,7 +717,7 @@ function home(){
     <button class="game" onclick="startMatch()"><span class="ic">🧩</span><b>התאמה</b><small>מצא זוגות מהר</small></button>
     <button class="game" style="grid-column:span 2" onclick="startMode('say')"><span class="ic">🗣️</span><b>אמור או כתוב בעברית</b><small>רואים מילה באנגלית ועונים בעברית: בקול 🎤 או בכתיבה ⌨️</small></button>
     <button class="game" style="grid-column:span 2" onclick="startMode('listenSay')"><span class="ic">👂</span><b>שמע וענה בעברית <span class="newtag">חדש!</span></b><small>שומעים את המילה (בלי לראות אותה) ועונים בעברית: בקול 🎤 או בכתיבה ⌨️</small></button>
-  </div>
+  </div>`}
   <button class="big" style="background:linear-gradient(135deg,#22c55e,#0ea5e9);box-shadow:0 10px 24px rgba(14,165,233,.35)" onclick="startTest()">📝 מבחן לדוגמה<small>${focusOn() ? ws.length : Math.min(TEST_LEN, ws.length + lowerWords().length)} שאלות${reviewOn() ? ' · כולל חזרה על רמות קודמות' : ' — בדוק כמה אתה מוכן'}</small></button>`}
   <div class="row2">
     <button class="ghost" onclick="wordList('all','')">📚 המילים שלי</button>
@@ -730,7 +745,7 @@ function startSmart(list){
   for(let i = 0; i < q.length; i++){
     if(q[i].type === 'intro' && !q[i].follow){
       q[i].follow = true;
-      q.splice(Math.min(q.length, i + 3), 0, {w:q[i].w, type:'en2he', follow:true});
+      q.splice(Math.min(q.length, i + 3), 0, {w:q[i].w, type: kidsMode() ? 'listenPic' : 'en2he', follow:true});
     }
   }
   newSession('smart', q);
@@ -738,6 +753,7 @@ function startSmart(list){
 function startMode(type){
   // כרטיסיות — כל המילים (או כל המילים שבמיקוד), בסדר אקראי
   let picked = type === 'flash' ? shuffle(words()) : pickWords(SESSION_WORDS, 6);
+  if(kidsMode() && type !== 'flash') type = 'listenPic';
   newSession(type, picked.map(w => ({w, type})));
 }
 function startTest(){
@@ -748,6 +764,7 @@ function startTest(){
     const nRev = reviewOn() ? Math.min(lowerWords().length, Math.round(n * REVIEW_SHARE)) : 0; // חזרה על רמות קודמות
     ws = shuffle(words()).slice(0, n - nRev).concat(weightedPick(lowerWords(), nRev, reviewWeight));
   }
+  if(kidsMode()) return newSession('test', shuffle(ws).map(w => ({w, type:'listenPic'})));
   // בלי איות באנגלית. חלק מהשאלות בשמיעה בלבד (רואים את המילה רק אחרי התשובה)
   const types = shuffle(['en2he','he2en','listen','listenSay']);
   let si = 0;
@@ -791,15 +808,25 @@ function renderQ(){
   if(q.type === 'intro'){
     body = `<div class="card prompt pop">
       <div class="lbl">מילה חדשה! 🌱</div>
+      ${kidsMode() ? `<div class="pic picbig">${picOf(w)}</div>` : ''}
       <div class="word en">${esc(display(w.en))}</div>${say}
       <div class="word he" style="margin-top:14px;color:var(--primary)">${esc(w.he)} ${sayHe(w.he)}</div>
-      <p class="tap">תסתכל, תקשיב, ותגיד אותה בקול 😊</p></div>
+      <p class="tap">${kidsMode() ? 'תקשיב ותגיד בקול באנגלית 😊' : 'תסתכל, תקשיב, ותגיד אותה בקול 😊'}</p></div>
       <button class="btn wide" onclick="introNext()">הבנתי, יאללה! ←</button>`;
     if(S.settings.autospeak) speak(w.en, 250);
   }
+  else if(q.type === 'listenPic'){
+    sess.opts = options(w, 'he'); sess.answer = w.he;
+    const lw = levelWords();
+    const wordOf = he => lw.find(x => x.he === he) || w;
+    body = `<div class="card prompt"><div class="lbl">🎧 הקשב — איזו תמונה?</div>
+        <button class="say huge" onclick="speak(sess.queue[sess.i].w.en)">🔊</button></div>
+      <div class="picgrid">${sess.opts.map((o,i) => `<button class="opt picopt" onclick="pick(${i})"><span class="pic">${picOf(wordOf(o))}</span><span class="cap">${esc(o)}</span></button>`).join('')}</div>`;
+    speak(w.en, 250);
+  }
   else if(q.type === 'flash'){
     body = `<div class="flash" id="fc" onclick="flip()"><div class="in">
-        <div class="card face prompt"><div class="lbl">אתה יודע מה זה?</div><div class="word en">${esc(display(w.en))}</div>
+        <div class="card face prompt">${kidsMode() ? `<div class="pic picbig">${picOf(w)}</div><button class="say sayflash" onclick="event.stopPropagation();speak(sess.queue[sess.i].w.en)">🔊</button><div class="lbl" style="margin-top:8px">תגיד באנגלית!</div>` : `<div class="lbl">אתה יודע מה זה?</div><div class="word en">${esc(display(w.en))}</div>`}
           <div class="tap">👆 לחץ כדי להפוך</div></div>
         <div class="card face back prompt"><div class="word en" style="font-size:26px;color:var(--muted)">${esc(display(w.en))}</div>
           <div class="word he" style="color:var(--primary)">${esc(w.he)} ${sayHe(w.he)}</div></div>
@@ -1018,17 +1045,18 @@ function afterAnswer(ok, q, isFlash=false, note=null){
     sess.wrongWords.set(key(q.w.en), q.w);
     // בתרגול חכם — מילה שטעו בה חוזרת שוב בהמשך הסבב
     if(sess.mode === 'smart' && !q.retry){
-      sess.queue.splice(Math.min(sess.queue.length, sess.i + 3), 0, {w:q.w, type: q.type === 'type' ? 'he2en' : 'en2he', retry:true});
+      sess.queue.splice(Math.min(sess.queue.length, sess.i + 3), 0, {w:q.w, type: kidsMode() ? 'listenPic' : q.type === 'type' ? 'he2en' : 'en2he', retry:true});
     }
   }
   const w = q.w;
   let title = ok ? rnd(PRAISE) : rnd(COMFORT);
   if(ok && [3,5,10,15,20].includes(sess.combo)) title = `🔥 ${sess.combo} ברצף! ${rnd(PRAISE)}`;
-  const pair = `<span class="en"><b>${esc(display(w.en))}</b></span> = ${esc(w.he)} ${sayHe(w.he)}`;
-  const text = note ? `${note}<br>${pair}` : (ok ? (['listen','type','say','listenSay'].includes(q.type) ? pair : '') : `התשובה הנכונה: ${pair}`);
+  const pair = kidsMode() ? `<span class="pic small">${picOf(w)}</span> <span class="en"><b>${esc(display(w.en))}</b></span> = ${esc(w.he)} ${sayEn(w.en)}`
+    : `<span class="en"><b>${esc(display(w.en))}</b></span> = ${esc(w.he)} ${sayHe(w.he)}`;
+  const text = note ? `${note}<br>${pair}` : (ok ? (['listen','type','say','listenSay','listenPic'].includes(q.type) ? pair : '') : `התשובה הנכונה: ${pair}`);
   showSheet(ok, `${ok ? '✅' : '💡'} ${title}`, text, !ok || isFlash ? 'המשך' : null);
-  if(!ok) speak(w.en, 300);
-  if(ok && !isFlash){ sess.auto = setTimeout(next, ['type','listen','say','listenSay'].includes(q.type) ? 1600 : 1000); }
+  if(!ok || q.type === 'listenPic') speak(w.en, 300);
+  if(ok && !isFlash){ sess.auto = setTimeout(next, ['type','listen','say','listenSay'].includes(q.type) ? 1600 : q.type === 'listenPic' ? 1800 : 1000); }
   if(isFlash && ok) sess.auto = setTimeout(next, 700);
 }
 function showSheet(ok, title, text, btn){
@@ -1309,7 +1337,7 @@ function wordList(f, c){
     ${g.items.map(({w,i}) => { const l = peek(w)?.lvl || 0, on = F().has(key(w.en)); return `<div class="wrow${on ? ' sel' : ''}" data-i="${i}">
       <label class="ck" onclick="event.stopPropagation()"><input type="checkbox" data-i="${i}" ${on ? 'checked' : ''}></label>
       <div class="dots l${l}" title="${lbl[category(w)]}"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="h">${esc(w.he)}</div><div class="e en">${esc(display(w.en))}</div><span>🔊</span></div>`; }).join('')}
+      ${kidsMode() ? `<span class="pic small">${picOf(w)}</span>` : ''}<div class="h">${esc(w.he)}</div><div class="e en">${esc(display(w.en))}</div><span>🔊</span></div>`; }).join('')}
   </div>`).join('')
   : '<div class="card"><p style="text-align:center;color:var(--muted)">אין מילים כאן</p></div>'}
   <p style="color:#fff;opacity:.85;text-align:center;font-size:13px">סמן ☑️ מילים כדי להתמקד רק בהן. הנקודות מראות כמה אתה יודע כל מילה (5 = יודע). לחץ על מילה כדי לשמוע.</p>`;
@@ -1495,7 +1523,7 @@ function drawQR(){
 /* ================= התחלה ================= */
 /* ================= עדכון אוטומטי ================= */
 // כשיש גרסה חדשה באתר — טוענים אותה (הנתונים בטלפון לא נפגעים, הם שמורים בנפרד)
-const APP_VERSION = '2026-12-20b';
+const APP_VERSION = '2026-12-26a';
 function checkUpdate(){
   if(!/^https?:/.test(location.protocol)) return;
   fetch('version.json?t=' + Date.now(), {cache:'no-store'})
