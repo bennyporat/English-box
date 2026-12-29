@@ -507,6 +507,9 @@ const BANK8 = [
   { en: 'has', he: 'יש לו / יש לה' },
 ];
 
+// ===== כפיר — מבחן Word Review (עמ' 56): אותן מילים ותרגומים כמו "מבחן 2", כרמה נפרדת =====
+const BANK9 = BANK2.slice();
+
 // כל הבנקים. ה-id קבוע — לא לשנות (הבחירה והנתונים נשמרים לפי ה-id)
 window.BANKS = [
   { id: 'bank1', name: 'מבחן 1', words: BANK1 },
@@ -518,6 +521,7 @@ window.BANKS = [
   { id: 'bank6', name: 'New Words — בוחן', words: BANK6 },
   { id: 'bank7', name: 'Easy Read 1', words: BANK7 },
   { id: 'bank8', name: 'Easy Read 2', words: BANK8 },
+  { id: 'bank9', name: "📝 Word Review — עמ' 56", words: BANK9 },
 ];
 
 // ===== קבוצות — לכל ילד הרמות שלו =====
@@ -527,7 +531,7 @@ window.BANKS = [
 // הרמה האחרונה בקבוצה נפתחת כברירת מחדל (למי שעוד לא בחר רמה בעצמו).
 window.GROUPS = [
   // כפיר בכיתה גבוהה יותר — המילים של יעלי הן הרמות הנמוכות שלו (לחזרה)
-  { id: 'kfir',  name: 'כפיר', banks: ['bank0', 'bank3', 'bank6', 'bank1', 'bank2', 'bank4', 'bank5'] },
+  { id: 'kfir',  name: 'כפיר', banks: ['bank0', 'bank3', 'bank6', 'bank1', 'bank2', 'bank4', 'bank5', 'bank9'] },
   { id: 'yaeli', name: 'יעלי', banks: ['bank0', 'bank3', 'bank6'] },
   { id: 'uriel', name: 'אוריאל', banks: ['bank7', 'bank8'], kids: true, icon: '🧒' },
 ];
